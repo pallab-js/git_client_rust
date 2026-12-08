@@ -44,7 +44,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             target: universal-apple-darwin
             artifact: gitpulse.dmg
           - os: ubuntu-22.04
