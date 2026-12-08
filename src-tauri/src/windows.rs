@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use tauri::{AppHandle, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder};
 
+#[cfg(target_os = "macos")]
 use crate::models::ShowDockIcon;
 use crate::state::{AppState, RefreshMode};
 

@@ -1,4 +1,4 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
 
 use tauri::AppHandle;
@@ -63,7 +63,7 @@ pub fn open_in_editor(app: &AppHandle, state: &AppState, repo_id: &str) -> AppRe
     })
 }
 
-fn spawn_configured(editor: &str, path: &PathBuf) -> std::io::Result<()> {
+fn spawn_configured(editor: &str, path: &Path) -> std::io::Result<()> {
     let editor_path = Path::new(editor);
     if editor_path.is_absolute() || editor.contains(std::path::MAIN_SEPARATOR) {
         if !editor_path.is_file() {
@@ -92,7 +92,7 @@ fn spawn_configured(editor: &str, path: &PathBuf) -> std::io::Result<()> {
     }
 }
 
-fn spawn_default(path: &PathBuf) -> std::io::Result<()> {
+fn spawn_default(path: &Path) -> std::io::Result<()> {
     #[cfg(target_os = "macos")]
     {
         let mut command = Command::new("open");
