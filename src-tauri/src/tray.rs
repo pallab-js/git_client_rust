@@ -21,9 +21,13 @@ pub fn build(app: &AppHandle, state: &Arc<AppState>) -> tauri::Result<()> {
     let template = cfg!(target_os = "macos") && !has_attention(state);
     let tooltip = tooltip_for(&state.tray_stats());
 
-    TrayIconBuilder::with_id(TRAY_ID)
-        .icon(icon)
-        .icon_as_template(template)
+    let builder = TrayIconBuilder::with_id(TRAY_ID);
+    let builder = if template {
+        builder.icon_templated(icon)
+    } else {
+        builder.icon(icon)
+    };
+    builder
         .tooltip(tooltip)
         .menu(&menu)
         .show_menu_on_left_click(false)
@@ -62,7 +66,11 @@ pub fn refresh(app: &AppHandle, state: &Arc<AppState>) {
     if let Some(tray) = app.tray_by_id(TRAY_ID) {
         if let Ok(icon) = icon_for(&stats, state) {
             let template = cfg!(target_os = "macos") && !has_attention(state);
-            let _ = tray.set_icon_with_as_template(Some(icon), template);
+            if template {
+                let _ = tray.set_icon_templated(Some(icon));
+            } else {
+                let _ = tray.set_icon(Some(icon));
+            }
         }
         let _ = tray.set_tooltip(Some(tooltip_for(&stats)));
         #[cfg(target_os = "macos")]
